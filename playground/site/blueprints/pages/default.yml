@@ -13,8 +13,8 @@ columns:
     fields:
       serp-preview:
         type: serp-preview
-        siteTitle: "{{ site.title }}"
-        siteUrl: "{{ site.url }}"
+        siteTitle: '{{ site.title }}'
+        siteUrl: '{{ site.url }}'
         faviconUrl: https://kirby.tools/favicon.ico
         descriptionContentKey: metaDescription
         searchConsoleUrl: https://search.google.com/search-console

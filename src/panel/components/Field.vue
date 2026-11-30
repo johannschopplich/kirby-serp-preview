@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { PropType } from "vue";
-import { useContent, useHelpers, usePanel } from "kirbyuse";
+import type { PropType } from 'vue'
+import { useContent, useHelpers, usePanel } from 'kirbyuse'
 // Aliased, since `<script setup>` exposes imports to the template, where they
 // would shadow the props of the same name.
 import {
@@ -9,9 +9,9 @@ import {
   id as idProp,
   label as labelProp,
   name as nameProp,
-} from "kirbyuse/props";
-import { joinURL } from "ufo";
-import { computed, ref, watch } from "vue";
+} from 'kirbyuse/props'
+import { joinURL } from 'ufo'
+import { computed, ref, watch } from 'vue'
 
 const props = defineProps({
   // Declared to keep `disabled` off `k-field`, so the field never looks disabled.
@@ -32,93 +32,90 @@ const props = defineProps({
   searchConsoleUrl: String,
   previewPath: { type: String, required: true },
   formatters: Object as PropType<{ title: boolean; description: boolean }>,
-});
+})
 
-const panel = usePanel();
-const helpers = useHelpers();
-const { currentContent } = useContent();
+const panel = usePanel()
+const helpers = useHelpers()
+const { currentContent } = useContent()
 
 const title = computed(
   () =>
     currentContent.value[props.titleContentKey!] ||
     props.defaultTitle ||
     // Kirby's preview view titles itself "<title> | Preview".
-    [
-      currentContent.value.title || panel.view.title,
-      props.titleSeparator,
-      props.siteTitle,
-    ].join(" "),
-);
+    [currentContent.value.title || panel.view.title, props.titleSeparator, props.siteTitle].join(
+      ' ',
+    ),
+)
 const description = computed(
   () =>
-    (props.descriptionContentKey
-      ? currentContent.value[props.descriptionContentKey]
-      : undefined) || props.defaultDescription,
-);
+    (props.descriptionContentKey ? currentContent.value[props.descriptionContentKey] : undefined) ||
+    props.defaultDescription,
+)
 
 // Formatted proxies, populated only when a server-side formatter exists.
-const titleProxy = ref("");
-const descriptionProxy = ref("");
+const titleProxy = ref('')
+const descriptionProxy = ref('')
 
 // Monotonic tokens guard against a slow response overwriting a newer value.
-let titleFormatToken = 0;
+let titleFormatToken = 0
 const debouncedFormatTitle = helpers.debounce(
   async (value: string) => {
-    const token = ++titleFormatToken;
+    const token = ++titleFormatToken
     try {
-      const text = await formatProperty("title", value);
-      if (token === titleFormatToken) titleProxy.value = text;
+      const text = await formatProperty('title', value)
+      if (token === titleFormatToken) titleProxy.value = text
     } catch {
       // Keep the last successfully formatted value on failure.
     }
   },
   250,
   { leading: true, trailing: true },
-);
+)
 
-let descriptionFormatToken = 0;
+let descriptionFormatToken = 0
 const debouncedFormatDescription = helpers.debounce(
   async (value: string) => {
-    const token = ++descriptionFormatToken;
+    const token = ++descriptionFormatToken
     try {
-      const text = await formatProperty("description", value);
-      if (token === descriptionFormatToken) descriptionProxy.value = text;
+      const text = await formatProperty('description', value)
+      if (token === descriptionFormatToken) descriptionProxy.value = text
     } catch {
       // Keep the last successfully formatted value on failure.
     }
   },
   250,
   { leading: true, trailing: true },
-);
+)
 
 watch(
   title,
   (value) => {
     if (props.formatters?.title) {
-      debouncedFormatTitle(value);
+      debouncedFormatTitle(value)
     }
   },
   { immediate: true },
-);
+)
 
 watch(
   description,
   (value) => {
     if (props.formatters?.description) {
-      debouncedFormatDescription(value);
+      debouncedFormatDescription(value)
     }
   },
   { immediate: true },
-);
+)
 
-async function formatProperty(prop: "title" | "description", value: string) {
+async function formatProperty(prop: 'title' | 'description', value: string) {
   const response = await panel.api.post<{ text: string }>(
     `${props.endpoints!.field}/format/${prop}`,
     { value },
     { silent: true },
-  );
+  )
 
-  return response.text;
+  return response.text
 }
 </script>
 
@@ -152,26 +149,17 @@ async function formatProperty(prop: "title" | "description", value: string) {
           v-if="faviconUrl"
           class="ksp-aspect-square ksp-h-[26px] ksp-w-[26px] ksp-inline-flex ksp-items-center ksp-justify-center ksp-border ksp-border-[color:var(--serp-favicon-border)] ksp-rounded-full ksp-border-solid ksp-bg-[color:var(--serp-favicon-background)]"
         >
-          <img
-            class="ksp-block ksp-h-[18px] ksp-w-[18px]"
-            :src="faviconUrl"
-            alt=""
-          />
+          <img class="ksp-block ksp-h-[18px] ksp-w-[18px]" :src="faviconUrl" alt="" />
         </span>
         <div class="ksp-flex ksp-flex-col">
-          <span class="ksp-text-sm ksp-text-[color:var(--serp-color-text)]">{{
-            siteTitle
+          <span class="ksp-text-sm ksp-text-[color:var(--serp-color-text)]">{{ siteTitle }}</span>
+          <span class="ksp-line-clamp-1 ksp-text-xs ksp-text-[color:var(--serp-color-text)]">{{
+            joinURL(siteUrl, previewPath)
           }}</span>
-          <span
-            class="ksp-line-clamp-1 ksp-text-xs ksp-text-[color:var(--serp-color-text)]"
-            >{{ joinURL(siteUrl, previewPath) }}</span
-          >
         </div>
       </div>
 
-      <h3
-        class="ksp-line-clamp-1 ksp-text-xl ksp-text-[color:var(--serp-color-title)]"
-      >
+      <h3 class="ksp-line-clamp-1 ksp-text-xl ksp-text-[color:var(--serp-color-title)]">
         {{ titleProxy || title }}
       </h3>
 

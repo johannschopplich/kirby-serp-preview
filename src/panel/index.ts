@@ -1,8 +1,8 @@
-import Field from "./components/Field.vue";
-import "virtual:uno.css";
+import Field from './components/Field.vue'
+import 'virtual:uno.css'
 
-window.panel.plugin("johannschopplich/serp-preview", {
+window.panel.plugin('johannschopplich/serp-preview', {
   fields: {
-    "serp-preview": Field,
+    'serp-preview': Field,
   },
-});
+})

@@ -1,8 +1,3 @@
 {
-  "recommendations": [
-    "antfu.unocss",
-    "dbaeumer.vscode-eslint",
-    "oxc.oxc-vscode",
-    "Vue.volar"
-  ]
+  "recommendations": ["antfu.unocss", "dbaeumer.vscode-eslint", "oxc.oxc-vscode", "Vue.volar"]
 }

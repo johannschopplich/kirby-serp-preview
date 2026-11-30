@@ -1,13 +1,13 @@
-import { defineConfig, presetWind3 } from "unocss";
+import { defineConfig, presetWind3 } from 'unocss'
 
 export default defineConfig({
   presets: [
     presetWind3({
-      prefix: "ksp-",
+      prefix: 'ksp-',
       preflight: false,
     }),
   ],
   content: {
-    filesystem: ["src/panel/**/*.vue"],
+    filesystem: ['src/panel/**/*.vue'],
   },
-});
+})
