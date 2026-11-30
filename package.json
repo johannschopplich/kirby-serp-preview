@@ -9,7 +9,8 @@
     "build": "kirbyup src/panel/index.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "format": "prettier \"src/panel/**\" \"tests/panel/**\" --write",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "test": "vitest",
     "test:types": "vue-tsc --noEmit",
     "release": "pnpm run build && bumpp --all --execute \"node scripts/pre-release.mjs\" && composer update"
@@ -27,7 +28,7 @@
     "kirby-types": "^2.0.0",
     "kirbyup": "^4.0.0",
     "kirbyuse": "^2.0.0",
-    "prettier": "^3.10.1",
+    "oxfmt": "^0.80.0",
     "tinyexec": "^1.4.0",
     "typescript": "^6.0.3",
     "ufo": "^1.6.4",

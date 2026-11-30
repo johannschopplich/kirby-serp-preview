@@ -41,5 +41,5 @@ jobs:
 
       - run: pnpm run test:types
       - run: pnpm run lint
-      - run: pnpm exec prettier --check "src/panel/**" "tests/panel/**"
+      - run: pnpm run format:check
       - run: pnpm exec vitest run
