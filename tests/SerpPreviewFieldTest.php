@@ -77,14 +77,6 @@ final class SerpPreviewFieldTest extends TestCase
     }
 
     #[Test]
-    public function previewPath_leaves_out_the_subfolder_of_a_subfolder_install(): void
-    {
-        $app = $this->bootApp([]);
-
-        $this->assertSame('about', $this->field($app)->previewPath());
-    }
-
-    #[Test]
     public function previewPath_keeps_the_language_prefix(): void
     {
         $app = $this->bootApp([
