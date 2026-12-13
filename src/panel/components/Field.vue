@@ -10,7 +10,7 @@ import {
   label as labelProp,
   name as nameProp,
 } from 'kirbyuse/props'
-import { joinURL } from 'ufo'
+import { joinURL } from 'utilful'
 import { computed, ref, watch } from 'vue'
 
 const props = defineProps({
