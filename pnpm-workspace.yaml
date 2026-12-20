@@ -12,4 +12,3 @@ trustPolicyExclude:
 shellEmulator: true
 allowBuilds:
   '@parcel/watcher': true
-  esbuild: true
