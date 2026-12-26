@@ -160,8 +160,9 @@ async function formatProperty(prop: 'title' | 'description', value: string) {
           v-if="faviconUrl"
           class="ksp-h-[28px] ksp-w-[28px] ksp-inline-flex ksp-shrink-0 ksp-items-center ksp-justify-center ksp-overflow-hidden ksp-border ksp-border-[color:var(--serp-favicon-border)] ksp-rounded-full ksp-border-solid ksp-bg-[color:var(--serp-favicon-background)]"
         >
+          <!-- The circle is light in both themes, so an SVG favicon must not switch to its dark variant. -->
           <img
-            class="ksp-block"
+            class="ksp-block ksp-color-scheme-light"
             :class="[isFaviconInset ? 'ksp-h-[18px] ksp-w-[18px]' : 'ksp-h-full ksp-w-full']"
             :src="faviconUrl"
             alt=""
